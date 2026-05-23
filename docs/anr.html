@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demos & A&R — LabelManager OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0f;--s1:#0e0f14;--s2:#13151c;--s3:#1a1d26;--b1:#2a2d3a;--b2:#3a3f54;
+--text:#e8eaf0;--muted:#7c82a0;--gold:#c9a84c;--teal:#4a9fa8;--ok:#3d9970;
+--err:#c0524e;--warn:#d4a043;--info:#4a6fa8;--r:10px;
+--font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+--mono:'JetBrains Mono','Fira Code',monospace;--sw:256px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.75;display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:var(--s1);border-right:1px solid var(--b1);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column;scrollbar-width:thin}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:10px}
+.sb-logo .icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),#e8c47a);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sb-logo .brand{font-size:13px;font-weight:800;color:var(--text)}
+.sb-logo .ver{font-size:10.5px;color:var(--muted)}
+.sb-sec{padding:14px 12px 3px;font-size:9.5px;font-weight:700;color:var(--b2);letter-spacing:.14em;text-transform:uppercase}
+.sidebar nav a{display:flex;align-items:center;gap:8px;padding:7px 11px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:7px;margin:1px 6px;transition:all .15s}
+.sidebar nav a:hover{background:var(--s3);color:var(--text)}
+.sidebar nav a.active{background:rgba(201,168,76,.13);color:var(--gold);font-weight:600}
+.sb-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--b1);font-size:11px;color:var(--muted)}
+.sb-footer a{color:var(--teal);text-decoration:none}
+.main{margin-left:var(--sw);flex:1;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,12,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--b1);padding:11px 36px;display:flex;align-items:center;gap:12px}
+.bc{font-size:12px;color:var(--muted)}.bc a{color:var(--muted);text-decoration:none}.bc a:hover{color:var(--gold)}.bc span{color:var(--gold);font-weight:500}
+.content{max-width:820px;margin:0 auto;padding:44px 36px 80px}
+h1{font-size:30px;font-weight:800;color:var(--text);margin:16px 0 12px;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:20px;font-weight:700;color:var(--text);margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--b1);letter-spacing:-.01em}
+h3{font-size:15.5px;font-weight:700;color:var(--text);margin:26px 0 9px}
+h4{font-size:12.5px;font-weight:700;color:var(--gold);margin:18px 0 7px;text-transform:uppercase;letter-spacing:.05em}
+p{margin-bottom:13px;color:#c5c8d8}
+.lead{font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:24px;max-width:680px}
+.page-intro{font-size:15.5px;color:var(--muted);line-height:1.65;margin-bottom:24px}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+strong{color:var(--text);font-weight:600}
+ul,ol{padding-left:20px;margin-bottom:14px;color:#c5c8d8}
+li{margin-bottom:5px;line-height:1.65}
+.toc{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:16px 20px;margin-bottom:32px}
+.toc strong{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:9px}
+.toc ul{margin:0;padding-left:16px}.toc li{margin-bottom:3px}.toc a{font-size:13px;color:var(--muted)}.toc a:hover{color:var(--gold)}
+.table-wrap{overflow-x:auto;margin:18px 0;border-radius:var(--r);border:1px solid var(--b1)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead{background:var(--s2)}
+th{padding:10px 15px;text-align:left;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--b1);white-space:nowrap}
+td{padding:10px 15px;border-bottom:1px solid var(--b1);color:#c5c8d8;vertical-align:top}
+tr:last-child td{border-bottom:none}tr:hover td{background:rgba(255,255,255,.018)}
+td code,th code{background:var(--s3);padding:2px 6px;border-radius:4px;font-size:12px;font-family:var(--mono);color:var(--teal)}
+.callout{border-radius:var(--r);padding:14px 18px;margin:18px 0;display:flex;gap:11px;align-items:flex-start}
+.ci{font-size:17px;flex-shrink:0;margin-top:1px}.cb{flex:1}.cb>strong{display:block;margin-bottom:4px;font-size:13px}.cb>p,.cb p{margin:0;font-size:13.5px;color:#c5c8d8}
+.callout.tip{background:rgba(74,159,168,.07);border-left:3px solid var(--teal)}.callout.tip .ci,.callout.tip .cb>strong{color:var(--teal)}
+.callout.warn{background:rgba(212,160,67,.07);border-left:3px solid var(--warn)}.callout.warn .ci,.callout.warn .cb>strong{color:var(--warn)}
+.callout.ok{background:rgba(61,153,112,.07);border-left:3px solid var(--ok)}.callout.ok .ci,.callout.ok .cb>strong{color:var(--ok)}
+.callout.err{background:rgba(192,82,78,.07);border-left:3px solid var(--err)}.callout.err .ci,.callout.err .cb>strong{color:var(--err)}
+.callout.info{background:rgba(74,111,168,.07);border-left:3px solid var(--info)}.callout.info .ci,.callout.info .cb>strong{color:var(--info)}
+code{background:var(--s3);padding:2px 7px;border-radius:5px;font-size:12.5px;font-family:var(--mono);color:var(--teal)}
+pre{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:18px;overflow-x:auto;margin:18px 0;line-height:1.65}
+pre code{background:none;padding:0;font-size:13px;color:#a8b8d8}
+kbd{background:var(--s3);border:1px solid var(--b2);border-radius:4px;padding:2px 7px;font-size:11px;font-family:var(--mono);color:var(--text)}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.b-gold{background:rgba(201,168,76,.14);color:var(--gold);border:1px solid rgba(201,168,76,.25)}
+.b-teal{background:rgba(74,159,168,.14);color:var(--teal);border:1px solid rgba(74,159,168,.25)}
+.b-ok{background:rgba(61,153,112,.14);color:#5dba90;border:1px solid rgba(61,153,112,.25)}
+.b-err{background:rgba(192,82,78,.14);color:#e07773;border:1px solid rgba(192,82,78,.25)}
+.b-gray{background:var(--s3);color:var(--muted);border:1px solid var(--b1)}
+.steps{margin:18px 0}.step{display:flex;gap:14px;margin-bottom:18px}
+.sn{width:30px;height:30px;border-radius:50%;background:rgba(201,168,76,.11);border:1px solid rgba(201,168,76,.28);color:var(--gold);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sb2{flex:1}.sb2 h4{margin:0 0 5px;color:var(--text);font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:600}.sb2 p{margin:0;font-size:13.5px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.fc{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:16px;transition:all .15s}
+.fc:hover{border-color:var(--teal);transform:translateY(-1px)}
+.fc-ico{font-size:20px;margin-bottom:9px}.fc-t{font-weight:700;color:var(--text);margin-bottom:5px;font-size:13.5px}.fc-d{font-size:12.5px;color:var(--muted);line-height:1.55}
+.page-nav{display:flex;justify-content:space-between;margin-top:56px;padding-top:22px;border-top:1px solid var(--b1);gap:12px}
+.page-nav a{display:flex;flex-direction:column;gap:4px;padding:13px 16px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);text-decoration:none;transition:all .15s;max-width:250px;flex:1}
+.page-nav a:hover{border-color:var(--gold);background:rgba(201,168,76,.04)}
+.nd{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.nt{font-size:13.5px;font-weight:600;color:var(--text)}
+.page-nav a.next{text-align:right}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:4px}
+.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--gold)}
+@media(max-width:860px){.sidebar{display:none}.main{margin-left:0}.content{padding:24px 16px 56px}.topbar{padding:10px 16px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="icon">♪</div>
+    <div><div class="brand">LabelManager OS</div><div class="ver">Manual v1.0</div></div>
+  </div>
+  <div class="sb-sec">Getting Started</div><nav><a href="index.html">📖 Overview</a><a href="quickstart.html">⚡ Quick Start</a><a href="roles.html">🔐 Roles & Permissions</a></nav><div class="sb-sec">Core Modules</div><nav><a href="crm.html">🎤 Artists & CRM</a><a href="anr.html" class="active">🎧 Demos & A&R</a><a href="releases.html">💿 Releases</a><a href="media.html">📁 Media Library</a><a href="events.html">🎪 Bookings & Events</a><a href="finance.html">💰 Finance</a><a href="royalties.html">📊 Royalties & Splits</a></nav><div class="sb-sec">Advanced</div><nav><a href="marketing.html">📣 Marketing</a><a href="analytics.html">📈 Analytics</a><a href="collaboration.html">🤝 Collaboration</a><a href="portals.html">👤 Portals</a><a href="integrations.html">🔌 Integrations</a></nav><div class="sb-sec">Reference</div><nav><a href="admin.html">⚙️ Settings & Admin</a></nav>
+  <div class="sb-footer">v1.0 · <a href="../index.html">← Back to App</a> · <a href="https://github.com/gemichelst/labelmanager" target="_blank">GitHub</a></div>
+</aside>
+<div class="main">
+  <div class="topbar">
+    <div class="bc"><a href="index.html">Docs</a> &nbsp;›&nbsp; <span>Core Modules</span> &nbsp;›&nbsp; Demos & A&R</div>
+  </div>
+  <div class="content">
+<div class="breadcrumb"><a href="index.html">Docs</a> <span>›</span> Demos & A&R</div>
+    
+<h1>🎧 Demos & A&R</h1>
+<p class="page-intro">The Demos & A&R module is your complete demo management system — from public submission through to a signed deal. It replaces email inboxes and spreadsheets with a structured, visual pipeline.</p>
+
+<h2>The A&R Pipeline</h2>
+<p>All demos move through a 7-stage Kanban board. Drag cards between columns or use the quick-move dropdown on each card.</p>
+<div class="pipeline">
+  <div class="pipeline-step">📬 New</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step teal">👁 Reviewed</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step gold">⭐ Shortlist</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step gold">💬 In Talk</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">📄 Offer</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step green">✅ Signed</div>
+  <div class="pipeline-arrow">|</div>
+  <div class="pipeline-step red">❌ Rejected</div>
+</div>
+
+<h3>Pipeline Stage Definitions</h3>
+<table>
+  <tr><th>Stage</th><th>Meaning</th><th>Typical action</th></tr>
+  <tr><td><span class="badge badge-gray">New</span></td><td>Just received, not yet listened to</td><td>Listen and rate</td></tr>
+  <tr><td><span class="badge badge-teal">Reviewed</span></td><td>Listened to, initial impression noted</td><td>Rate 1–5 stars, add comment</td></tr>
+  <tr><td><span class="badge badge-gold">Shortlist</span></td><td>Strong contender, worth deeper discussion</td><td>Share with team, discuss internally</td></tr>
+  <tr><td><span class="badge badge-gold">In Talk</span></td><td>Active conversation with artist / manager</td><td>Negotiate terms, request stems</td></tr>
+  <tr><td><span class="badge badge-purple">Offer</span></td><td>Formal offer sent or in progress</td><td>Draft contract, await signature</td></tr>
+  <tr><td><span class="badge badge-green">Signed ✓</span></td><td>Deal closed, release planned</td><td>Create release record</td></tr>
+  <tr><td><span class="badge badge-red">Rejected</span></td><td>Not a fit — polite decline sent</td><td>Optional: send auto-response</td></tr>
+</table>
+
+<h2>Demo Submission Form</h2>
+<p>The public submission form lives at <code>/submit</code> (or via the <strong>Submit Demo</strong> button in the A&R view). You can embed it on your label website as an iframe or share the direct URL.</p>
+
+<h3>Submission Form Fields</h3>
+<table>
+  <tr><th>Field</th><th>Required</th><th>Notes</th></tr>
+  <tr><td>Submitter Name</td><td>✅</td><td>The person submitting (may differ from artist name)</td></tr>
+  <tr><td>Email</td><td>✅</td><td>Used for auto-response emails</td></tr>
+  <tr><td>Track Title</td><td>✅</td><td></td></tr>
+  <tr><td>Genre</td><td>—</td><td>Free text or dropdown (configurable in Settings)</td></tr>
+  <tr><td>BPM</td><td>—</td><td>Numeric, used in demo cards and scoring</td></tr>
+  <tr><td>Key</td><td>—</td><td>E.g. "A minor", "F# major"</td></tr>
+  <tr><td>Artist (Roster link)</td><td>—</td><td>Links submission to existing artist profile</td></tr>
+  <tr><td>Notes / References</td><td>—</td><td>Artist's message, influences, Soundcloud link</td></tr>
+  <tr><td>Audio File</td><td>✅</td><td>MP3, WAV, AIFF, FLAC, M4A — max 50 MB</td></tr>
+</table>
+
+<div class="callout callout-info">
+  <strong>📨 Auto-response:</strong> After submission, the artist receives an automatic confirmation email (configurable in Settings → A&R → Auto-responses). You can customise the subject and body. A separate rejection template is available for when you move a demo to Rejected.
+</div>
+
+<h2>The Demo Detail View</h2>
+<p>Click any demo card to open the full detail view. It contains:</p>
+
+<h3>Waveform Audio Player</h3>
+<p>Powered by WaveSurfer.js. Click anywhere on the waveform to seek. Keyboard <kbd>Space</kbd> to play/pause. The player shows duration, current position and responds to the scrollwheel for volume.</p>
+
+<h3>Star Rating</h3>
+<p>Rate 1–5 stars directly on the Kanban card or in the detail view. Ratings feed into the <strong>A&R Scoring Engine</strong> (see below). The rating persists per user — different team members can rate independently.</p>
+
+<h3>Internal Comments</h3>
+<p>Add timestamped comments visible only to the team. Supports @mention of team members (they receive a notification). Comments cannot be deleted — only appended — to preserve the full review history.</p>
+
+<h3>Status Quick-Change</h3>
+<p>The status dropdown in the detail view moves the demo to any pipeline stage. Status changes are logged in the activity feed with the user's name and timestamp.</p>
+
+<h2>A&R Scoring Engine</h2>
+<p>The scoring engine automatically calculates a score out of 100 for each demo based on four weighted factors:</p>
+<table>
+  <tr><th>Factor</th><th>Weight</th><th>Source</th></tr>
+  <tr><td>Internal star rating (avg. across team)</td><td>40%</td><td>Team ratings in app</td></tr>
+  <tr><td>Artist history on label</td><td>20%</td><td>Number of existing releases by linked artist</td></tr>
+  <tr><td>Pipeline velocity</td><td>20%</td><td>Time spent in current stage vs. historical average</td></tr>
+  <tr><td>External signals</td><td>20%</td><td>Social links present, Spotify/Beatport links, follower data</td></tr>
+</table>
+<p>The score is shown as a coloured bar on each Kanban card. Go to <strong>A&R → Scoring</strong> tab for the full sorted scoring table with filter by genre, score range and pipeline stage.</p>
+
+<h2>Watchlist</h2>
+<p>Artists or demos that aren't ready for signing but look promising can be added to the <strong>Watchlist</strong>. The Watchlist appears as a separate section in the A&R view. Watchlist entries can have a follow-up date — you'll receive a notification when it's due.</p>
+
+<h2>Bulk Actions</h2>
+<p>Select multiple demos using the checkbox on each card (hold <kbd>Shift</kbd> to range-select), then use the bulk action bar that appears at the bottom:</p>
+<ul>
+  <li>Move all selected to a pipeline stage</li>
+  <li>Assign to a team member</li>
+  <li>Delete selected</li>
+  <li>Export selected as CSV</li>
+</ul>
+
+<div class="callout callout-tip">
+  <strong>💡 A&R tip:</strong> Set up the Shortlist → In Talk automation (Integrations → Automations) to auto-notify your label manager via Slack webhook whenever a demo reaches the Offer stage. This keeps the whole team in sync without manual pinging.
+</div>
+
+    <div class="prev-next">
+      <a href="crm.html"><span class="dir">← Previous</span><span class="title">Artists & CRM</span></a>
+      <a href="releases.html" class="next"><span class="dir">Next →</span><span class="title">Releases</span></a>
+    </div>
+    <div class="doc-footer">
+      <span>LabelManager OS — User Manual v1.0</span>
+      <span>Built for independent labels 🖤</span>
+    </div>
+<div class="page-nav"><a href="crm.html"><div class="nd">← Previous</div><div class="nt">Artists & CRM</div></a><a href="releases.html" class="next"><div class="nd">Next →</div><div class="nt">Releases</div></a></div>
+  </div>
+</div>
+</body>
+</html>

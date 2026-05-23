@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Releases — LabelManager OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0f;--s1:#0e0f14;--s2:#13151c;--s3:#1a1d26;--b1:#2a2d3a;--b2:#3a3f54;
+--text:#e8eaf0;--muted:#7c82a0;--gold:#c9a84c;--teal:#4a9fa8;--ok:#3d9970;
+--err:#c0524e;--warn:#d4a043;--info:#4a6fa8;--r:10px;
+--font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+--mono:'JetBrains Mono','Fira Code',monospace;--sw:256px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.75;display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:var(--s1);border-right:1px solid var(--b1);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column;scrollbar-width:thin}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:10px}
+.sb-logo .icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),#e8c47a);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sb-logo .brand{font-size:13px;font-weight:800;color:var(--text)}
+.sb-logo .ver{font-size:10.5px;color:var(--muted)}
+.sb-sec{padding:14px 12px 3px;font-size:9.5px;font-weight:700;color:var(--b2);letter-spacing:.14em;text-transform:uppercase}
+.sidebar nav a{display:flex;align-items:center;gap:8px;padding:7px 11px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:7px;margin:1px 6px;transition:all .15s}
+.sidebar nav a:hover{background:var(--s3);color:var(--text)}
+.sidebar nav a.active{background:rgba(201,168,76,.13);color:var(--gold);font-weight:600}
+.sb-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--b1);font-size:11px;color:var(--muted)}
+.sb-footer a{color:var(--teal);text-decoration:none}
+.main{margin-left:var(--sw);flex:1;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,12,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--b1);padding:11px 36px;display:flex;align-items:center;gap:12px}
+.bc{font-size:12px;color:var(--muted)}.bc a{color:var(--muted);text-decoration:none}.bc a:hover{color:var(--gold)}.bc span{color:var(--gold);font-weight:500}
+.content{max-width:820px;margin:0 auto;padding:44px 36px 80px}
+h1{font-size:30px;font-weight:800;color:var(--text);margin:16px 0 12px;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:20px;font-weight:700;color:var(--text);margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--b1);letter-spacing:-.01em}
+h3{font-size:15.5px;font-weight:700;color:var(--text);margin:26px 0 9px}
+h4{font-size:12.5px;font-weight:700;color:var(--gold);margin:18px 0 7px;text-transform:uppercase;letter-spacing:.05em}
+p{margin-bottom:13px;color:#c5c8d8}
+.lead{font-size:16px;color:var(--muted);line-height:1.65;margin-bottom:24px;max-width:680px}
+.page-intro{font-size:15.5px;color:var(--muted);line-height:1.65;margin-bottom:24px}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+strong{color:var(--text);font-weight:600}
+ul,ol{padding-left:20px;margin-bottom:14px;color:#c5c8d8}
+li{margin-bottom:5px;line-height:1.65}
+.toc{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:16px 20px;margin-bottom:32px}
+.toc strong{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:9px}
+.toc ul{margin:0;padding-left:16px}.toc li{margin-bottom:3px}.toc a{font-size:13px;color:var(--muted)}.toc a:hover{color:var(--gold)}
+.table-wrap{overflow-x:auto;margin:18px 0;border-radius:var(--r);border:1px solid var(--b1)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead{background:var(--s2)}
+th{padding:10px 15px;text-align:left;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--b1);white-space:nowrap}
+td{padding:10px 15px;border-bottom:1px solid var(--b1);color:#c5c8d8;vertical-align:top}
+tr:last-child td{border-bottom:none}tr:hover td{background:rgba(255,255,255,.018)}
+td code,th code{background:var(--s3);padding:2px 6px;border-radius:4px;font-size:12px;font-family:var(--mono);color:var(--teal)}
+.callout{border-radius:var(--r);padding:14px 18px;margin:18px 0;display:flex;gap:11px;align-items:flex-start}
+.ci{font-size:17px;flex-shrink:0;margin-top:1px}.cb{flex:1}.cb>strong{display:block;margin-bottom:4px;font-size:13px}.cb>p,.cb p{margin:0;font-size:13.5px;color:#c5c8d8}
+.callout.tip{background:rgba(74,159,168,.07);border-left:3px solid var(--teal)}.callout.tip .ci,.callout.tip .cb>strong{color:var(--teal)}
+.callout.warn{background:rgba(212,160,67,.07);border-left:3px solid var(--warn)}.callout.warn .ci,.callout.warn .cb>strong{color:var(--warn)}
+.callout.ok{background:rgba(61,153,112,.07);border-left:3px solid var(--ok)}.callout.ok .ci,.callout.ok .cb>strong{color:var(--ok)}
+.callout.err{background:rgba(192,82,78,.07);border-left:3px solid var(--err)}.callout.err .ci,.callout.err .cb>strong{color:var(--err)}
+.callout.info{background:rgba(74,111,168,.07);border-left:3px solid var(--info)}.callout.info .ci,.callout.info .cb>strong{color:var(--info)}
+code{background:var(--s3);padding:2px 7px;border-radius:5px;font-size:12.5px;font-family:var(--mono);color:var(--teal)}
+pre{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:18px;overflow-x:auto;margin:18px 0;line-height:1.65}
+pre code{background:none;padding:0;font-size:13px;color:#a8b8d8}
+kbd{background:var(--s3);border:1px solid var(--b2);border-radius:4px;padding:2px 7px;font-size:11px;font-family:var(--mono);color:var(--text)}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.b-gold{background:rgba(201,168,76,.14);color:var(--gold);border:1px solid rgba(201,168,76,.25)}
+.b-teal{background:rgba(74,159,168,.14);color:var(--teal);border:1px solid rgba(74,159,168,.25)}
+.b-ok{background:rgba(61,153,112,.14);color:#5dba90;border:1px solid rgba(61,153,112,.25)}
+.b-err{background:rgba(192,82,78,.14);color:#e07773;border:1px solid rgba(192,82,78,.25)}
+.b-gray{background:var(--s3);color:var(--muted);border:1px solid var(--b1)}
+.steps{margin:18px 0}.step{display:flex;gap:14px;margin-bottom:18px}
+.sn{width:30px;height:30px;border-radius:50%;background:rgba(201,168,76,.11);border:1px solid rgba(201,168,76,.28);color:var(--gold);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sb2{flex:1}.sb2 h4{margin:0 0 5px;color:var(--text);font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:600}.sb2 p{margin:0;font-size:13.5px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.fc{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:16px;transition:all .15s}
+.fc:hover{border-color:var(--teal);transform:translateY(-1px)}
+.fc-ico{font-size:20px;margin-bottom:9px}.fc-t{font-weight:700;color:var(--text);margin-bottom:5px;font-size:13.5px}.fc-d{font-size:12.5px;color:var(--muted);line-height:1.55}
+.page-nav{display:flex;justify-content:space-between;margin-top:56px;padding-top:22px;border-top:1px solid var(--b1);gap:12px}
+.page-nav a{display:flex;flex-direction:column;gap:4px;padding:13px 16px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);text-decoration:none;transition:all .15s;max-width:250px;flex:1}
+.page-nav a:hover{border-color:var(--gold);background:rgba(201,168,76,.04)}
+.nd{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.nt{font-size:13.5px;font-weight:600;color:var(--text)}
+.page-nav a.next{text-align:right}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:4px}
+.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--gold)}
+@media(max-width:860px){.sidebar{display:none}.main{margin-left:0}.content{padding:24px 16px 56px}.topbar{padding:10px 16px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="icon">♪</div>
+    <div><div class="brand">LabelManager OS</div><div class="ver">Manual v1.0</div></div>
+  </div>
+  <div class="sb-sec">Getting Started</div><nav><a href="index.html">📖 Overview</a><a href="quickstart.html">⚡ Quick Start</a><a href="roles.html">🔐 Roles & Permissions</a></nav><div class="sb-sec">Core Modules</div><nav><a href="crm.html">🎤 Artists & CRM</a><a href="anr.html">🎧 Demos & A&R</a><a href="releases.html" class="active">💿 Releases</a><a href="media.html">📁 Media Library</a><a href="events.html">🎪 Bookings & Events</a><a href="finance.html">💰 Finance</a><a href="royalties.html">📊 Royalties & Splits</a></nav><div class="sb-sec">Advanced</div><nav><a href="marketing.html">📣 Marketing</a><a href="analytics.html">📈 Analytics</a><a href="collaboration.html">🤝 Collaboration</a><a href="portals.html">👤 Portals</a><a href="integrations.html">🔌 Integrations</a></nav><div class="sb-sec">Reference</div><nav><a href="admin.html">⚙️ Settings & Admin</a></nav>
+  <div class="sb-footer">v1.0 · <a href="../index.html">← Back to App</a> · <a href="https://github.com/gemichelst/labelmanager" target="_blank">GitHub</a></div>
+</aside>
+<div class="main">
+  <div class="topbar">
+    <div class="bc"><a href="index.html">Docs</a> &nbsp;›&nbsp; <span>Core Modules</span> &nbsp;›&nbsp; Releases</div>
+  </div>
+  <div class="content">
+<div class="breadcrumb"><a href="index.html">Docs</a> <span>›</span> Releases</div>
+    
+<h1>💿 Releases</h1>
+<p class="page-intro">The Releases module manages the full lifecycle of every release on your label — from initial idea through production, distribution setup, campaign and post-release analytics.</p>
+
+<h2>Release Lifecycle</h2>
+<div class="pipeline">
+  <div class="pipeline-step">💡 Idea</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step teal">🎧 A&R Selected</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">🎛 In Production</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step gold">🎚 Mastered</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step gold">📦 Distro Setup</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step teal">💾 Pre-Save</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">📅 Scheduled</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step green">🚀 Released</div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step">📣 Post-Campaign</div>
+</div>
+
+<h2>Creating a Release</h2>
+<div class="steps">
+  <div class="step"><div class="step-num">1</div><div class="step-body">
+    <strong>Click + New Release</strong>
+    <p>Opens the release creation form.</p>
+  </div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">
+    <strong>Fill in release details</strong>
+    <table>
+      <tr><th>Field</th><th>Notes</th></tr>
+      <tr><td>Title *</td><td>Release title</td></tr>
+      <tr><td>Type *</td><td>Single, EP, Album, Compilation, Remix EP</td></tr>
+      <tr><td>Artist *</td><td>Primary artist (linked from roster)</td></tr>
+      <tr><td>Catalogue Number</td><td>E.g. LBLR001 — auto-increments if left blank</td></tr>
+      <tr><td>UPC / Barcode</td><td>Provided by your distributor</td></tr>
+      <tr><td>Release Date</td><td>Triggers backwards timeline generation</td></tr>
+      <tr><td>Distributor</td><td>Which distributor handles this release</td></tr>
+      <tr><td>Territory</td><td>Worldwide or specific territories</td></tr>
+      <tr><td>Format</td><td>Digital, Vinyl, CD, Bandcamp-only</td></tr>
+      <tr><td>Status</td><td>Starting stage in the lifecycle</td></tr>
+      <tr><td>P-Line / C-Line</td><td>Copyright lines for metadata</td></tr>
+      <tr><td>Internal Notes</td><td>Private notes not shown externally</td></tr>
+    </table>
+  </div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">
+    <strong>Select a Task Template</strong>
+    <p>After setting the release date, choose a smart template. The system generates a backwards timeline of tasks automatically.</p>
+  </div></div>
+</div>
+
+<h2>Smart Task Templates</h2>
+<p>Templates auto-generate a realistic task list backwards from your release date. Each task has a relative offset (e.g. "Artwork due: −21 days").</p>
+<table>
+  <tr><th>Template</th><th>Best for</th><th>Tasks generated</th></tr>
+  <tr><td>Streaming Single</td><td>Algorithm-focused digital single</td><td>~14 tasks: pitch, pre-save, content plan, editorial submission</td></tr>
+  <tr><td>Club EP</td><td>Dance music, DJ-focused</td><td>~18 tasks: DJ promo, Beatport setup, Juno, press kit</td></tr>
+  <tr><td>Vinyl Release</td><td>Limited vinyl with digital</td><td>~22 tasks: plant booking, test press, artwork print specs, pre-orders</td></tr>
+  <tr><td>Compilation</td><td>Multi-artist catalogue releases</td><td>~20 tasks: licensing clearances, ISRC block, contributor splits</td></tr>
+  <tr><td>Remix EP</td><td>Remix packages</td><td>~12 tasks: stem delivery, remixer contracts, artwork variations</td></tr>
+  <tr><td>Custom</td><td>Blank — add your own tasks</td><td>0 tasks, manual creation</td></tr>
+</table>
+
+<h2>Release Timeline View</h2>
+<p>Each release has a <strong>Timeline tab</strong> showing all tasks plotted against the release date. Tasks are colour-coded by status:</p>
+<ul>
+  <li><span class="badge badge-gray">To Do</span> — Not started</li>
+  <li><span class="badge badge-teal">In Progress</span> — Being worked on</li>
+  <li><span class="badge badge-gold">Review</span> — Awaiting approval</li>
+  <li><span class="badge badge-green">Done ✓</span> — Completed</li>
+  <li><span class="badge badge-red">Overdue</span> — Past due date, not complete</li>
+</ul>
+<p>Drag tasks to reorder them. Click a task to set assignee, priority, due date and notes. If you change the release date, all task deadlines recalculate automatically.</p>
+
+<h2>Track Management</h2>
+<p>In the release detail view, go to the <strong>Tracks</strong> tab to add individual tracks. Each track has:</p>
+<table>
+  <tr><th>Field</th><th>Notes</th></tr>
+  <tr><td>ISRC</td><td>International Standard Recording Code — one per track version</td></tr>
+  <tr><td>Title / Version</td><td>E.g. "Original Mix", "Radio Edit", "Dub Mix"</td></tr>
+  <tr><td>Duration</td><td>MM:SS</td></tr>
+  <tr><td>BPM / Key</td><td>For DJ metadata</td></tr>
+  <tr><td>Composers</td><td>Full legal names — required for publishing</td></tr>
+  <tr><td>Publishers</td><td>Publishing company or PRO affiliation</td></tr>
+  <tr><td>Credits</td><td>Producers, mixers, mastering engineers</td></tr>
+  <tr><td>Lyrics Language</td><td>ISO 639-1 code</td></tr>
+  <tr><td>Explicit</td><td>Yes / No / Clean Version</td></tr>
+  <tr><td>Linked Media Asset</td><td>Attach the master file from Media Library</td></tr>
+</table>
+
+<h2>Distributor Export</h2>
+<p>Once a release is ready for distribution, go to <strong>Integrations → Distributor Export</strong>, select the release and choose your distributor format. The system generates a complete delivery package with all track metadata, ready to upload. See the <a href="integrations.html">Integrations page</a> for full details.</p>
+
+<div class="callout callout-warn">
+  <strong>⚠️ ISRC reminder:</strong> Each track version needs its own ISRC. The Original Mix and Radio Edit of the same track are different ISRCs. Your distributor will assign ISRCs if you don't have your own IPI/ISRC registrant account.
+</div>
+
+    <div class="prev-next">
+      <a href="anr.html"><span class="dir">← Previous</span><span class="title">Demos & A&R</span></a>
+      <a href="media.html" class="next"><span class="dir">Next →</span><span class="title">Media Library</span></a>
+    </div>
+    <div class="doc-footer">
+      <span>LabelManager OS — User Manual v1.0</span>
+      <span>Built for independent labels 🖤</span>
+    </div>
+<div class="page-nav"><a href="anr.html"><div class="nd">← Previous</div><div class="nt">Demos & A&R</div></a><a href="media.html" class="next"><div class="nd">Next →</div><div class="nt">Media Library</div></a></div>
+  </div>
+</div>
+</body>
+</html>
